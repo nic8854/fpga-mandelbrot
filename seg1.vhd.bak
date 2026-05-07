@@ -1,0 +1,18 @@
+library ieee; 
+use ieee.std_logic_1164.all; 
+use ieee.numeric_std.all; 
+use ieee.std_logic_unsigned.all;                      
+ 
+entity Seg1 is                                    
+  port(sw0     : in  std_logic_vector(3 donwto 0);
+       sw1   	: in  std_logic_vector(3 donwto 0);
+       out1    : out std_logic_vector(6 donwto 0));
+end Seg1; 
+ 
+architecture Beh_Seg1 of Seg1 is               
+         
+begin 
+   
+		out1 <= not in1 and not in2;
+
+end Beh_Seg1;

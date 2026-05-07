@@ -1,0 +1,17 @@
+|mandelbrot_top
+vga_red[0] <= vga_red[0].DB_MAX_OUTPUT_PORT_TYPE
+vga_red[1] <= vga_red[1].DB_MAX_OUTPUT_PORT_TYPE
+vga_red[2] <= vga_red[2].DB_MAX_OUTPUT_PORT_TYPE
+vga_red[3] <= vga_red[3].DB_MAX_OUTPUT_PORT_TYPE
+vga_green[0] <= vga_green[0].DB_MAX_OUTPUT_PORT_TYPE
+vga_green[1] <= vga_green[1].DB_MAX_OUTPUT_PORT_TYPE
+vga_green[2] <= vga_green[2].DB_MAX_OUTPUT_PORT_TYPE
+vga_green[3] <= vga_green[3].DB_MAX_OUTPUT_PORT_TYPE
+vga_blue[0] <= vga_blue[0].DB_MAX_OUTPUT_PORT_TYPE
+vga_blue[1] <= vga_blue[1].DB_MAX_OUTPUT_PORT_TYPE
+vga_blue[2] <= vga_blue[2].DB_MAX_OUTPUT_PORT_TYPE
+vga_blue[3] <= vga_blue[3].DB_MAX_OUTPUT_PORT_TYPE
+vga_hsync <= vga_hsync.DB_MAX_OUTPUT_PORT_TYPE
+vga_vsync <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+

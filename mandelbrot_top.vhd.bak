@@ -1,0 +1,98 @@
+library ieee; 
+use ieee.std_logic_1164.all; 
+use ieee.numeric_std.all; 
+use ieee.std_logic_unsigned.all;
+
+entity Seg1 is                                    
+  port(
+		sw1    	: in  std_logic_vector(3 downto 0);
+      sw2   	: in  std_logic_vector(3 downto 0);
+		
+      segment1 : out std_logic_vector(6 downto 0);
+		segment2 : out std_logic_vector(6 downto 0);
+		segment3 : out std_logic_vector(6 downto 0)	
+	);
+end Seg1; 
+
+architecture Beh_Seg1 of Seg1 is               
+		signal addition:  std_logic_vector(8 downto 0);
+begin
+
+		addition <= ("00000" & sw1) + ("00000" & sw2);
+   
+		with addition(7 downto 0) select
+			segment1 <= "1000000" when x"00",
+							"1111001" when x"01",
+							"0100100" when x"02",
+							"0110000" when x"03",
+							"0011001" when x"04",
+							"0010010" when x"05",
+							"0000010" when x"06",
+							"1111000" when x"07",
+							"0000000" when x"08",
+							"0010000" when x"09",
+							"1000000" when x"0A",
+							"1111001" when x"0B",
+							"0100100" when x"0C",
+							"0110000" when x"0D",
+							"0011001" when x"0E",
+							"0010010" when x"0F",
+							"0000010" when x"10",
+							"1111000" when x"11",
+							"0000000" when x"12",
+							"0010000" when x"13",
+							"1000000" when x"14",
+							"1111001" when x"15",
+							"0100100" when x"16",
+							"0110000" when x"17",
+							"0011001" when x"18",
+							"0010010" when x"19",
+							"0000010" when x"1A",
+							"1111000" when x"1B",
+							"0000000" when x"1C",
+							"0010000" when x"1D",
+							"1000000" when x"1E",
+							"1111111" when others;
+							
+		with addition(7 downto 0) select
+			segment2 <= "1000000" when x"00",
+							"1000000" when x"01",
+							"1000000" when x"02",
+							"1000000" when x"03",
+							"1000000" when x"04",
+							"1000000" when x"05",
+							"1000000" when x"06",
+							"1000000" when x"07",
+							"1000000" when x"08",
+							"1000000" when x"09",
+							"1111001" when x"0A",
+							"1111001" when x"0B",
+							"1111001" when x"0C",
+							"1111001" when x"0D",
+							"1111001" when x"0E",
+							"1111001" when x"0F",
+							"1111001" when x"10",
+							"1111001" when x"11",
+							"1111001" when x"12",
+							"1111001" when x"13",
+							"0100100" when x"14",
+							"0100100" when x"15",
+							"0100100" when x"16",
+							"0100100" when x"17",
+							"0100100" when x"18",
+							"0100100" when x"19",
+							"0100100" when x"1A",
+							"0100100" when x"1B",
+							"0100100" when x"1C",
+							"0100100" when x"1D",
+							"0110000" when x"1E",
+							"1111111" when others;
+			
+		-- segment3 displays the hundreds digit
+		with addition(7 downto 0) select
+			segment3 <= "1000000" when x"00" to x"63",      -- display "0" for 0-99
+						"1111001" when x"64" to x"C7",  -- display "1" for 100-199
+						"0100100" when x"C8" to x"FF",  -- display "2" for 200-255
+						"1111111" when others;
+
+end Beh_Seg1;
